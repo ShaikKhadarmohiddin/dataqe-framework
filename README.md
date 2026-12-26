@@ -2,7 +2,7 @@
 
 A powerful Python framework for validating data quality and ensuring data consistency between source and target databases. Designed for data migration projects, ETL validation, and cross-database reconciliation.
 
-**Version**: 0.3.5
+**Version**: 0.3.6
 
 ## Overview
 
@@ -799,6 +799,11 @@ For support and questions:
 - Consult test output and logs for error details
 
 ## Version History
+
+### 0.3.6 (Workload Identity Federation for BigQuery)
+- **IMPROVED**: `BigQueryConnector` no longer writes a service account key file on gcp* profiles when `k8_db_details` is used; it relies on Application Default Credentials / Workload Identity Federation (QA-10810)
+- Local runs (`MYLOCAL`) with `credentials_path` still use the service account JSON file
+- Backward compatible with existing configurations
 
 ### 0.3.5 (Replacement Tracking Aggregation)
 - **NEW**: Aggregated replacement details at block/execution level in reports
