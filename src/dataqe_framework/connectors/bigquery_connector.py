@@ -51,8 +51,9 @@ class BigQueryConnector(BaseConnector):
             try:
                 project, db_name = config.get("k8_db_details").split('_', 1)
                 self.project_id = config_details.data['bigquery'][project]['datasets'][db_name]['project_id']
-                self.credentials_path = os.path.join(os.getcwd(), self.project_id.replace('-', '_') + '_sftp_client_secrets.json')
-                self.extract_service_account(config_details, self.credentials_path, self.service_account_name)
+                # No key file: on gcp* profiles credentials come from ADC / Workload Identity Federation
+                self.credentials_path = None
+                logger.info(f"Using Application Default Credentials (WIF) for service account {self.service_account_name}")
             except (ValueError, KeyError) as e:
                 logger.error(f"Failed to extract Kubernetes configuration: {str(e)}")
                 raise ValueError(f"Invalid k8_db_details format or missing configuration: {str(e)}")
@@ -113,7 +114,7 @@ class BigQueryConnector(BaseConnector):
                     self.credentials_path
                 )
             else:
-                # Use default application credentials
+                # Application Default Credentials (Workload Identity Federation on GKE)
                 logger.info("Using default application credentials")
 
             # Setup encryption if needed
